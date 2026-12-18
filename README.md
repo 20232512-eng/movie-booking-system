@@ -1,10 +1,10 @@
-﻿# 🎬 Movie Booking System (Hệ Thống Đặt Vé Xem Phim)
+# Movie Booking System
 
-Dự án fullstack hoàn chỉnh bao gồm **Backend (Spring Boot)** và **Frontend (React TypeScript + Vite)** hỗ trợ đặt vé xem phim, quản lý rạp, phòng chiếu, suất chiếu, ghế ngồi và thanh toán.
+A full-stack web application featuring a **Backend (Spring Boot)** and **Frontend (React TypeScript + Vite)** for online movie ticket booking, supporting theater, screening room, showtime, seat reservation, and payment management.
 
 ---
 
-## 🛠️ Công Nghệ Sử Dụng
+## Tech Stack
 
 ### Backend
 - **Java 17** / **Spring Boot 3.x**
@@ -23,101 +23,100 @@ Dự án fullstack hoàn chỉnh bao gồm **Backend (Spring Boot)** và **Front
 
 ---
 
-## 📁 Cấu Trúc Dự Án
+## Project Structure
 
-`	ext
+```text
 movie-booking-system/
 ├── backend/
-│   └── movie-booking/             # Mã nguồn Spring Boot backend
+│   └── movie-booking/             # Spring Boot backend source code
 │       ├── src/
-│       ├── database/schema.sql    # File tạo database & schema
+│       ├── database/schema.sql    # Database creation & schema script
 │       └── pom.xml
 ├── frontend/
-│   └── movie-booking-client/      # Mã nguồn React TypeScript frontend
+│   └── movie-booking-client/      # React TypeScript frontend source code
 │       ├── src/
 │       ├── package.json
 │       └── vite.config.js
 ├── .gitignore
 └── README.md
-`
+```
 
 ---
 
-## 🚀 Hướng Dẫn Cài Đặt & Chạy Dự Án
+## Installation & Setup Guide
 
-### 1. Yêu Cầu Môi Trường (Prerequisites)
-Cần cài đặt sẵn trên máy:
+### 1. Prerequisites
+Make sure you have the following installed on your machine:
 - **Git**
-- **JDK 17** trở lên
-- **Node.js** (phiên bản 18+ hoặc 20+) & **npm**
-- **MySQL Server** (phiên bản 8.x)
+- **JDK 17** or higher
+- **Node.js** (version 18+ or 20+) & **npm**
+- **MySQL Server** (version 8.x)
 
 ---
 
-### 2. Clone Mã Nguồn (Clone Repository)
-Mở terminal/cmd trên máy tính và chạy lệnh:
+### 2. Clone Repository
+Open your terminal/cmd and run the following commands:
 
-`ash
-git clone https://github.com/trunggg110987-sudo/movie-booking-system.git
+```bash
+git clone [https://github.com/20232512-eng/movie-booking-system.git](https://github.com/20232512-eng/movie-booking-system.git)
 cd movie-booking-system
-`
+```
 
 ---
 
-### 3. Cấu Hình Cơ Sở Dữ Liệu (MySQL)
-1. Mở MySQL Workbench hoặc MySQL CLI và tạo cơ sở dữ liệu:
-   `sql
+### 3. Database Configuration (MySQL)
+1. Open MySQL Workbench or MySQL CLI and create the database:
+   ```sql
    CREATE DATABASE movie_booking;
-   `
-2. *(Tùy chọn)* Có thể import file ackend/movie-booking/database/schema.sql hoặc để Hibernate tự động sinh bảng (ddl-auto=update).
-3. Kiểm tra và chỉnh sửa cấu hình kết nối DB tại:
-   ackend/movie-booking/src/main/resources/application.properties
-   `properties
+   ```
+2. *(Optional)* You can import `backend/movie-booking/database/schema.sql` or let Hibernate automatically generate the tables (`ddl-auto=update`).
+3. Check and update the database connection settings in `backend/movie-booking/src/main/resources/application.properties`:
+   ```properties
    spring.datasource.url=jdbc:mysql://localhost:3306/movie_booking
    spring.datasource.username=root
    spring.datasource.password=YOUR_MYSQL_PASSWORD
-   `
+   ```
 
 ---
 
-### 4. Khởi Chạy Backend (Spring Boot)
-Mở terminal mới tại thư mục gốc của dự án:
+### 4. Run Backend (Spring Boot)
+Open a new terminal at the project root directory:
 
-`ash
+```bash
 cd backend/movie-booking
 
-# Trên Windows:
-./mvnw spring-boot:run
+# On Windows:
+.\mvnw.cmd spring-boot:run
 
-# Hoặc trên Linux/macOS:
+# Or on Linux/macOS:
 ./mvnw spring-boot:run
-`
+```
 
-> **Backend API chạy tại:** http://localhost:8080
+> **Backend API runs at:** http://localhost:8080
 
 ---
 
-### 5. Khởi Chạy Frontend (React + Vite)
-Mở một terminal khác tại thư mục gốc của dự án:
+### 5. Run Frontend (React + Vite)
+Open another terminal at the project root directory:
 
-`ash
+```bash
 cd frontend/movie-booking-client
 
-# Cài đặt thư viện:
+# Install dependencies:
 npm install
 
-# Chạy server phát triển (Development mode):
+# Run development server (Development mode):
 npm run dev
-`
+```
 
-> **Frontend chạy tại:** http://localhost:5173 (hoặc cổng hiển thị trên terminal).
+> **Frontend runs at:** http://localhost:5173 (or the port shown in your terminal).
 
 ---
 
-## 📌 Các Tính Năng Chính
-- **Xác thực:** Đăng ký, đăng nhập người dùng với JWT (Role USER / ADMIN).
-- **Quản lý phim:** Xem danh sách phim, tìm kiếm phim, CRUD phim (Admin).
-- **Rạp & Phòng chiếu:** Danh sách rạp, quản lý phòng và sơ đồ ghế.
-- **Suất chiếu:** Xem suất chiếu theo phim/phòng/rạp, tạo suất chiếu mới.
-- **Chọn ghế & Khóa ghế (Seat Lock):** Giữ ghế theo thời gian thực tránh xung đột đặt trùng ghế.
-- **Thanh toán & Đặt vé:** Tạo giao dịch đặt vé, quản lý vé theo người dùng.
+## Key Features
+- **Authentication:** User registration and login with JWT (`USER` / `ADMIN` roles).
+- **Movie Management:** Browse movie list, search movies, and full CRUD operations for Admin.
+- **Theaters & Screening Rooms:** View theater listings, manage rooms, and configure seat maps.
+- **Showtimes:** View showtimes by movie, room, or theater, and create new showtimes.
+- **Seat Selection & Seat Lock:** Real-time seat locking to prevent duplicate booking conflicts.
+- **Booking & Payment:** Create ticket booking transactions and manage user tickets.
